@@ -1,0 +1,45 @@
+{
+ "sites_duplicates_removed": 0,
+ "surveys_rows_raw": 5864,
+ "surveys_duplicate_ids_removed": 104,
+ "surveys_negative_active_minutes_set_missing": 19,
+ "surveys_effort_missing_imputed": 76,
+ "surveys_noise_index_missing_imputed": 129,
+ "surveys_obstruction_index_missing_imputed": 153,
+ "surveys_rain_index_missing_imputed": 139,
+ "detector_rows_raw": 58637,
+ "detector_boolean_text_values_normalised": 213,
+ "detector_percent_scores_converted": 263,
+ "detector_duplicate_rows_removed": 1037,
+ "detector_negative_event_counts_set_missing": 135,
+ "detector_flag_recovered_from_score": 269,
+ "detector_rows_unmatched_to_survey_dropped": 0,
+ "detector_rows_without_output_(inactive_device)_excluded": 4433,
+ "habitat_rows_raw": 492,
+ "habitat_duplicate_rows_removed": 12,
+ "habitat_sentinel_or_out_of_range_set_missing": 15,
+ "habitat_missing_before_imputation": 59,
+ "habitat_missing_after_imputation": 0,
+ "cal_sites": 60,
+ "blind_sites": 60,
+ "surveys_clean": 5760,
+ "detector_rows_used": 53167,
+ "dark_survey_share_by_wave": {
+  "W0": 0.038,
+  "W1": 0.042,
+  "W2": 0.108,
+  "W3": 0.119
+ },
+ "mean_effort_by_wave": {
+  "W0": 0.72,
+  "W1": 0.717,
+  "W2": 0.508,
+  "W3": 0.504
+ },
+ "firmware_F2_share_by_wave": {
+  "W0": 0.0,
+  "W1": 0.0,
+  "W2": 0.556,
+  "W3": 0.556
+ }
+}

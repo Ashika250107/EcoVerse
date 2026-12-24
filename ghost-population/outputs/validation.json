@@ -1,0 +1,126 @@
+{
+ "tempering_alpha": 1.0,
+ "hmm_model": {
+  "auc": 0.9704,
+  "brier": 0.0669,
+  "logloss": 0.2191,
+  "n": 2400
+ },
+ "no_temporal_model": {
+  "auc": 0.9418,
+  "brier": 0.0951,
+  "logloss": 0.3042,
+  "n": 2400
+ },
+ "habitat_prior_only": {
+  "auc": 0.7294,
+  "brier": 0.212,
+  "logloss": 0.6174,
+  "n": 2400
+ },
+ "naive_any_detection": {
+  "auc": 0.7427,
+  "brier": 0.2583,
+  "logloss": 2.3794,
+  "n": 2400
+ },
+ "naive_detection_rate": {
+  "auc": 0.8908,
+  "brier": 0.2909,
+  "logloss": 1.0189,
+  "n": 2400
+ },
+ "calibration": [
+  {
+   "bin": "[0.0, 0.05)",
+   "n": 734,
+   "mean_pred": 0.015,
+   "observed": 0.022
+  },
+  {
+   "bin": "[0.05, 0.15)",
+   "n": 242,
+   "mean_pred": 0.089,
+   "observed": 0.079
+  },
+  {
+   "bin": "[0.15, 0.3)",
+   "n": 146,
+   "mean_pred": 0.214,
+   "observed": 0.295
+  },
+  {
+   "bin": "[0.3, 0.5)",
+   "n": 126,
+   "mean_pred": 0.402,
+   "observed": 0.444
+  },
+  {
+   "bin": "[0.5, 0.7)",
+   "n": 118,
+   "mean_pred": 0.604,
+   "observed": 0.61
+  },
+  {
+   "bin": "[0.7, 0.85)",
+   "n": 125,
+   "mean_pred": 0.787,
+   "observed": 0.792
+  },
+  {
+   "bin": "[0.85, 0.95)",
+   "n": 151,
+   "mean_pred": 0.91,
+   "observed": 0.901
+  },
+  {
+   "bin": "[0.95, 1.0)",
+   "n": 758,
+   "mean_pred": 0.993,
+   "observed": 0.992
+  }
+ ],
+ "loss_detection_cal_oof": {
+  "true_loss_events": 101,
+  "cells_evaluated": 600,
+  "auc_loss_model": 0.937,
+  "auc_loss_naive_flag": 0.659,
+  "loss_flag_at_0.5": {
+   "flagged": 88,
+   "precision": 0.75,
+   "recall": 0.653
+  },
+  "loss_flag_at_0.7": {
+   "flagged": 59,
+   "precision": 0.831,
+   "recall": 0.485
+  },
+  "naive_loss_flag": {
+   "flagged": 121,
+   "precision": 0.388,
+   "recall": 0.465
+  }
+ },
+ "trend_recovery_cal_region_x_species": {
+  "rmse_naive": 0.193,
+  "rmse_model": 0.057,
+  "corr_naive": 0.495,
+  "corr_model": 0.924,
+  "sign_agree_naive": 0.533,
+  "sign_agree_model": 0.867
+ },
+ "verdict_accuracy_cal_region_x_species": {
+  "n": 30,
+  "three_class_accuracy_naive": 0.533,
+  "three_class_accuracy_model": 0.767,
+  "naive_declines_that_were_not_real": 4,
+  "of_those_model_correctly_says_not_a_loss": 4,
+  "naive_increases_that_were_not_real": 8,
+  "of_those_model_correctly_says_not_a_gain": 8
+ },
+ "uncertainty_vs_error_cal_oof": {
+  "corr_entropy_abs_error": 0.725,
+  "mean_abs_error_top_third_entropy": 0.409,
+  "mean_abs_error_bottom_third_entropy": 0.016
+ }
+}

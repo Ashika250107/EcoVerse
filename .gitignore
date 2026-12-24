@@ -1,0 +1,20 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# --- added for the Ghost Population analysis ---
+ghost-population/data/
+__pycache__/
+*.pyc
+*.pkl
+*.npy
+.env
+.env.*
+!.env.example
+*.key
+*.pem

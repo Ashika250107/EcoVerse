@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Ecoverse - Animated Logo</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: #00100d;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+      }
+
+      .logo-container {
+        text-align: center;
+        animation: appear 2s ease-in-out;
+      }
+
+      .logo {
+        width: 350px;
+        max-width: 85vw;
+        height: auto;
+        filter: drop-shadow(0 0 15px #00ff66);
+        animation: glow 2s infinite alternate;
+        transition: transform 0.4s ease;
+      }
+
+      .logo:hover {
+        transform: scale(1.06);
+      }
+
+      .brand-name {
+        color: #baffc9;
+        font-size: 42px;
+        font-weight: bold;
+        letter-spacing: 2px;
+        text-shadow: 0 0 12px #00ff66;
+        margin-top: 10px;
+      }
+
+      @keyframes glow {
+        from {
+          filter: drop-shadow(0 0 8px #00ff66);
+        }
+        to {
+          filter: drop-shadow(0 0 30px #00ff66);
+        }
+      }
+
+      @keyframes appear {
+        from {
+          opacity: 0;
+          transform: scale(0.7);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="logo-container">
+      <img
+        src="ecoverse-logo.gif"
+        alt="Ecoverse Animated Nature Logo"
+        class="logo"
+      />
+    </div>
+  </body>
+</html>

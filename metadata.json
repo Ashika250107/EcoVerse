@@ -1,0 +1,6 @@
+{
+  "name": "Beyond the Canopy",
+  "description": "Multimodal biodiversity discovery platform by Team HackHer for OOTY HACKS 2026 Mission 02. Classifies wildlife sound and camera-trap imagery as known, unknown, noise, or ambiguous with Adaption AI explanations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

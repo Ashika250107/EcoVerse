@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #0f241f;
+  --color-forest-deep: #060e0c;
+  --color-card: #1a2e28;
+  --color-card-hover: #203830;
+  --color-edge: #2f4a41;
+  --color-cream: #f2e9cf;
+  --color-muted: #9db5a8;
+  --color-gold: #e0c98a;
+  --color-known: #4c9f70;
+  --color-unknown: #e8a33d;
+  --color-noise: #9aa5b1;
+  --color-ambiguous: #c0572b;
+
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Montserrat", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #050c0a;
+    color: #f2e9cf;
+    font-family: var(--font-sans);
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    overflow-x: hidden;
+    min-height: 100vh;
+    background-color: #050c0a;
+  }
+
+  :focus-visible {
+    outline: 2px solid #e0c98a;
+    outline-offset: 2px;
+  }
+}
+
+.font-serif-display {
+  font-family: var(--font-serif);
+}
+
+/* Subtle repeating topographic contour lines for the workbench below the 3D orb */
+.topo-bg {
+  background-color: #0f241f;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480' viewBox='0 0 480 480' fill='none'%3E%3Cg stroke='%232f4a41' stroke-width='1' stroke-opacity='0.34'%3E%3Cpath d='M-20 84 C60 44, 132 128, 224 96 C306 66, 360 18, 500 72'/%3E%3Cpath d='M-20 130 C76 86, 152 172, 244 134 C330 98, 386 58, 500 116'/%3E%3Cpath d='M-20 182 C88 134, 174 222, 272 178 C362 138, 412 104, 500 162'/%3E%3Cpath d='M-20 242 C82 204, 184 274, 290 226 C380 186, 424 164, 500 218'/%3E%3Cpath d='M-20 306 C90 264, 198 334, 306 286 C394 246, 434 228, 500 282'/%3E%3Cpath d='M-20 374 C72 332, 188 394, 298 352 C390 316, 436 296, 500 350'/%3E%3Cpath d='M-20 438 C64 402, 170 460, 286 418 C382 384, 432 368, 500 416'/%3E%3Cpath d='M92 222 C136 184, 206 186, 234 222 C262 258, 228 308, 174 310 C118 312, 48 260, 92 222 Z'/%3E%3Cpath d='M124 236 C148 214, 188 216, 202 238 C216 258, 196 282, 166 282 C136 282, 102 256, 124 236 Z'/%3E%3Cpath d='M338 352 C372 324, 424 328, 444 358 C464 388, 436 424, 394 424 C350 424, 308 378, 338 352 Z'/%3E%3Cpath d='M364 368 C380 354, 408 356, 418 372 C428 388, 414 404, 392 404 C370 404, 348 382, 364 368 Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 480px 480px;
+}
+
+/* 3D spherical gallery stage inspired by the attached interactive nature archive UI */
+.sphere-vignette {
+  background: radial-gradient(
+    ellipse 86% 90% at 50% 50%,
+    rgba(5, 12, 10, 0) 42%,
+    rgba(5, 12, 10, 0.36) 76%,
+    rgba(3, 8, 6, 0.88) 100%
+  );
+}
+
+.sphere-card-shade {
+  box-shadow: inset 0 0 0 1px rgba(242, 233, 207, 0.11);
+}
+
+@keyframes cueSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  55% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.cue-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #e0c98a;
+  transform: translateX(-100%);
+  animation: cueSweep 2.6s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+}
+
+/* Custom audio element refinement on dark forest surface */
+audio {
+  filter: sepia(18%) saturate(55%) hue-rotate(100deg) brightness(0.92) contrast(0.95);
+  border-radius: 0.5rem;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes barGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes blinkCursor {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-bar-grow {
+  transform-origin: left center;
+  animation: barGrow 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-cursor {
+  animation: blinkCursor 0.9s steps(1) infinite;
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #1a2e28 25%, #233c34 50%, #1a2e28 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+/* Custom smooth cursor dot matching the attached portfolio UI */
+#bt-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 300;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border-radius: 9999px;
+  background: rgba(242, 233, 207, 0.88);
+  pointer-events: none;
+  mix-blend-mode: difference;
+  border: 1px solid transparent;
+  transition: width 0.28s cubic-bezier(0.22, 0.61, 0.36, 1),
+    height 0.28s cubic-bezier(0.22, 0.61, 0.36, 1),
+    margin 0.28s cubic-bezier(0.22, 0.61, 0.36, 1),
+    background 0.28s cubic-bezier(0.22, 0.61, 0.36, 1),
+    border-color 0.28s cubic-bezier(0.22, 0.61, 0.36, 1),
+    opacity 0.2s;
+}
+
+#bt-cursor.wide {
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  background: rgba(224, 201, 138, 0.16);
+  border-color: rgba(242, 233, 207, 0.78);
+}
+
+@media (hover: none), (pointer: coarse) {
+  #bt-cursor {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-bar-grow,
+  .animate-cursor,
+  .skeleton-shimmer,
+  .cue-line::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
