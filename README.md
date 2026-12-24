@@ -1,6 +1,6 @@
 # EcoVerse: Multimodal Biodiversity Discovery + The Ghost Population
 
-**Team HackHer · OOTY HACKS 2026 · The Summit Expedition · Mission 02 "Beyond the Canopy" + 12th-hour mission "The Ghost Population"**
+**Team EverLine · OOTY HACKS 2026 · The Summit Expedition · Mission 02 "Beyond the Canopy" + 12th-hour mission "The Ghost Population"**
 
 > *Every sound. Every shadow. A discovery.*
 > *What is truly disappearing, not merely what is no longer detected.*
@@ -109,7 +109,7 @@ Do not describe a feature here that has not been shown working end to end.
 ```
 .
 ├── README.md
-├── (EcoVerse web app source)
+├── EcoVerse
 ├── ghost-population/
 │   ├── ghost_population.py        # full offline analysis
 │   ├── make_figures.py
@@ -119,7 +119,6 @@ Do not describe a feature here that has not been shown working end to end.
 ```
 
 ## Run the web app
-**[CONFIRM FROM package.json]** Typical steps for a Vite/React app:
 ```bash
 npm install
 npm run dev
@@ -127,10 +126,8 @@ npm run dev
 Do not commit API keys. Keep them in a local `.env.local` file (git-ignored) and describe the variable names here.
 
 ## Team
-**HackHer**: [names]
+**EverLIne**: Dhanushree V, Ashika N, Pradeepa S, Gopika A
 
 ## Acknowledgements
 OOTY HACKS 2026 organisers for the challenge and datasets.
 
-## Licence
-[Choose one, e.g. MIT, and add a LICENSE file.]
