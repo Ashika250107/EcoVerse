@@ -93,12 +93,11 @@ Out of 30 region × species combinations: **10 genuine losses**, **1 genuine inc
 ├── README.md
 ├── (EcoVerse web app source)
 ├── ghost-population/
-│   ├── README.md                  full method and validation
-│   ├── ghost_population.py        complete offline analysis
-│   ├── make_figures.py            slide figures
-│   ├── requirements.txt
-│   └── outputs/                   CSV, JSON and figures from the run
-└── docs/screenshots/
+    ├── README.md                  full method and validation
+    ├── ghost_population.py        complete offline analysis
+    ├── make_figures.py            slide figures
+    ├── requirements.txt
+    └── outputs/                   CSV, JSON and figures from the run
 ```
 
 ## Run it

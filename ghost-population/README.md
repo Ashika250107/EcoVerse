@@ -1,4 +1,4 @@
-# The Ghost Population: offline analysis (Team HackHer, OOTY HACKS 2026)
+# The Ghost Population: offline analysis (Team EverLine, OOTY HACKS 2026)
 
 **Directive:** discover what is truly disappearing, not merely what is no longer detected.
 
@@ -10,7 +10,7 @@ python make_figures.py ./data ./outputs                       # 4 slide figures
 ```
 `./data` holds the six CSVs. Fixed seed (42): same numbers every run.
 
-## What it does (one paragraph)
+## What it does
 Raw detections are misleading because survey effort fell after W1, and firmware F2 (W2/W3) both finds more animals
 **and** raises false alarms. We learn, on the labelled CAL sites only, how likely a survey is to detect a species that is
 truly present or to false-alarm when it is absent (given effort, firmware, modality, noise, rain, obstruction, time of day,
@@ -42,7 +42,7 @@ Robustness: AUC is 0.970 to 0.971 across five regularisation settings.
 | `validation.json` | All validation numbers and the calibration table |
 | `results.json` | Everything above, for the website page |
 
-## Assumptions and limits (say these out loud)
+## Assumptions and limits 
 * Audits go to **BLIND** sites (CAL truth is already known). Budget 30, at least 2 per region, solved exactly as an integer programme.
 * The audit "value" score (conservation weight x uncertainty, plus extra where raw data and model disagree) is a heuristic
   I defined. Check: on labelled sites its uncertainty part correlates 0.73 with real error.
