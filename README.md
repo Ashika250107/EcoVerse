@@ -1,133 +1,132 @@
-# EcoVerse: Multimodal Biodiversity Discovery + The Ghost Population
+<div align="center">
 
-**Team EverLine · OOTY HACKS 2026 · The Summit Expedition · Mission 02 "Beyond the Canopy" + 12th-hour mission "The Ghost Population"**
+# 🌿 EcoVerse
 
-> *Every sound. Every shadow. A discovery.*
-> *What is truly disappearing, not merely what is no longer detected.*
+### Multimodal biodiversity discovery, and an honest look at what is truly disappearing
 
-EcoVerse is a web platform that (1) recognises wildlife from sound and camera-trap photos, flags unfamiliar observations instead of forcing a label, and still works when one input is missing, and (2) corrects misleading biodiversity trends caused by changes in survey effort and detector firmware.
+*Every sound. Every shadow. A discovery.*
 
-| Analyser | Evidence |
-|---|---|
-| ![Analyser result](docs/screenshots/analyser-result.jpg) | ![Evidence](docs/screenshots/analyser-evidence.jpg) |
+![Event](https://img.shields.io/badge/OOTY%20HACKS-2026-2e7d32?style=flat-square)
+![Team](https://img.shields.io/badge/Team-EverLine-c9a227?style=flat-square)
+![Mission](https://img.shields.io/badge/Mission%2002-Beyond%20the%20Canopy-1b5e20?style=flat-square)
+![Bonus](https://img.shields.io/badge/12th%20hour-The%20Ghost%20Population-5d4037?style=flat-square)
+![Analysis](https://img.shields.io/badge/core%20analysis-fully%20offline-455a64?style=flat-square)
 
-| Ghost Population overview | Raw vs corrected trajectory |
-|---|---|
-| ![Overview](docs/screenshots/ghost-overview.png) | ![Trajectory](docs/screenshots/ghost-trajectory.png) |
-
-| Change heatmap | Genuine losses vs ghosts |
-|---|---|
-| ![Heatmap](docs/screenshots/ghost-heatmap.png) | ![Verdicts](docs/screenshots/ghost-verdicts.png) |
-
-![Validation and audit plan](docs/screenshots/ghost-validation-audit.png)
+</div>
 
 ---
 
-## What it does
+## Overview
 
-| Capability | Description |
-|---|---|
-| **Known / Unknown / Noise / Ambiguous** | Four outcomes. Unfamiliar observations are flagged for expert review, never forced into a known species. |
-| **Works with missing input** | Upload sound, photo, or both. Toggles simulate a missing audio or photo input. |
-| **Evidence breakdown** | Top matches per modality, background-noise match, modality contribution, nearest reference, notes and conflicts. |
-| **Ghost Population analysis** | Estimates true presence probability per site, species and survey wave, separating genuine losses from detection artefacts. |
-| **Field-verification planner** | Chooses audit sites under a 30-unit budget with at least two sites per region (exact integer programme). |
+Forests hold far more life than any species list captures, and the systems that watch them are imperfect: sensors change, effort varies, noise creeps in, and unfamiliar species get forced into familiar labels.
+
+**EcoVerse** is one platform that addresses both sides of that problem:
+
+| | Mission | What we built |
+|---|---|---|
+| 🔊📷 | **Mission 02: Beyond the Canopy** | A multimodal analyser that takes a sound, a camera-trap photo, or both, and returns a verdict with evidence: **Known**, **Unknown**, **Noise** or **Ambiguous**. It keeps working when one input is missing. |
+| 👻 | **12th-hour mission: The Ghost Population** | A fully offline statistical analysis that separates **genuine species losses** from **misleading trends** caused by changing survey effort and detector firmware, then plans where to send field teams. |
+
+> **Mission directive:** *Discover what is truly disappearing, not merely what is no longer being detected.*
+
+## The app
+
+The web app has five pages: **Analyser**, **How it works**, **Robustness**, **Adaption AI** and **Ghost Population**.
+
+### Analyser: what a result contains
+- **Four outcomes, never a forced label.** Familiar observations are named, unfamiliar ones are flagged for expert review, background noise is recognised as noise, and low-confidence cases are marked ambiguous.
+- **Works with incomplete observations.** Upload sound, photo, or both. Switches simulate a missing photo or missing audio so you can watch the decision adapt.
+- **Evidence breakdown.** Top candidate matches per input, background-noise match, the contribution of each modality, nearest reference, and notes on conflicts.
+- **Plain-English explanation.** The app requests an explanation from the Adaption AI API using only the structured evidence. If the service is unavailable it shows a deterministic template explanation and labels it as such, so a result is never blank.
+
+```mermaid
+flowchart LR
+    A[Sound and/or photo] --> B[Multimodal analysis]
+    B --> C[Structured evidence<br/>candidates, noise match,<br/>modality contribution]
+    C --> D{Verdict}
+    D --> E[Known]
+    D --> F[Unknown, flagged for review]
+    D --> G[Noise]
+    D --> H[Ambiguous]
+    C --> I[Explanation<br/>Adaption AI, template fallback]
+```
+
+### Ghost Population page
+Displays the results of the offline analysis in `ghost-population/`: regional overview, raw vs corrected trajectories, species × region heatmap, genuine-loss and ghost lists, validation against labelled sites, and the field-verification plan.
 
 ---
 
-## The Ghost Population: results
+## The Ghost Population: headline results
 
-Raw detections mislead: survey effort fell after the first waves, and firmware F2 (waves W2/W3) both detects more animals **and** raises false alarms.
-We model detection and presence separately, using only the labelled (CAL) sites. BLIND sites are analysed with no ground truth.
+Raw detections mislead here. Survey effort dropped from 0.72 to 0.50 of scheduled minutes after the first two waves, and a new firmware (F2, on 56% of surveys in W2 and W3) both detects more animals **and** raises false alarms. A count that goes up or down is therefore not evidence that a population did.
 
-**Validation: 5-fold cross-validation by site, labelled sites only, every prediction out-of-fold.**
+| Region | Raw change W0 → W3 | Corrected change | Reading |
+|---|---|---|---|
+| **South** | **+0.179** | −0.023 (90% CI −0.058 to +0.010) | An apparent increase that is a detection artefact |
+| **Central** | −0.058 | **−0.124** (90% CI −0.161 to −0.088) | A genuine decline, understated by raw data |
+| **North** | −0.101 | −0.066 (90% CI −0.104 to −0.027) | A real but smaller decline than raw data suggests |
+
+Out of 30 region × species combinations: **10 genuine losses**, **1 genuine increase**, **5 ghost declines** and **7 ghost increases**. One striking case: ground mammal SP07 in the central region looks stable in raw data (+0.025) but has lost about a quarter of its occupancy (−0.247).
+
+**Validated on labelled sites the model never trained on** (5-fold cross-validation by site):
 
 | Measure | Raw detections | Our model |
 |---|---|---|
-| AUC for "species is present" | 0.74 (any detection) / 0.89 (detection rate) | **0.970** |
+| AUC for "species is present" | 0.74 / 0.89 | **0.970** |
 | Brier score (lower is better) | 0.26 / 0.29 | **0.067** |
-| Trend error, RMSE (30 region × species) | 0.193 | **0.057** |
+| Trend error (RMSE) | 0.193 | **0.057** |
 | Trend direction correct | 53% | **87%** |
-| "Genuine loss" flags that were correct | 39% | **75%** at P ≥ 0.5 (83% at P ≥ 0.7) |
+| Genuine-loss flags that were correct | 39% | **75%** |
 
-Calibration is close to ideal (predicted 60% → observed 61%), and AUC stays 0.970–0.971 across five regularisation settings.
+![Raw vs corrected vs truth](ghost-population/outputs/fig1_naive_vs_corrected_vs_truth.png)
 
-**Headline findings (all 120 sites; labelled sites use out-of-fold estimates)**
+**Field verification:** 19 blind sites chosen under the 30-unit budget (north 8, south 7, central 4), solved exactly as an integer programme with at least two sites per region.
 
-* **SOUTH** looks like it is increasing in raw data (+0.18), but the corrected change is about zero (−0.02): a firmware artefact.
-* **CENTRAL** is genuinely declining: raw −0.06, corrected **−0.12**.
-* **SP01 and SP03** decline in all three regions.
-* **SP07 in CENTRAL** looks stable in raw data (+0.03) but has a corrected change of −0.25: a hidden loss.
-* **SP08 in NORTH** looks like a collapse (−0.33), but the corrected change is only −0.08.
-
-![Raw vs corrected](ghost-population/outputs/fig1_naive_vs_corrected_vs_truth.png)
-![Region × species change](ghost-population/outputs/fig3_region_species_heatmap.png)
-
-### How the model works
-1. **Clean** the six tables (duplicates, mixed boolean text, "%" scores, sentinel values, inactive-device surveys). Every fix is counted in `cleaning_report.json`.
-2. **Detection model** (logistic regression): chance a survey detects a species that is present, or falsely detects one that is absent, given effort, firmware, modality, noise, rain, obstruction, time of day and species suitability.
-3. **Habitat model**: prior probability of presence, plus wave-to-wave survival and colonisation.
-4. **Hidden-Markov occupancy model** over the four waves, combining the prior with all surveys, with forward filtering and backward sampling of trajectories.
-5. **30 bootstrap refits** of the labelled sites carry parameter uncertainty.
-6. **Verdicts** ("genuine loss", "ghost decline", "ghost increase", "genuine increase") from the posterior probability of change.
-7. **Audit selection** as an integer programme maximising weighted uncertainty value under the cost and per-region constraints.
-
-### Run it offline (no internet, no API key)
-```bash
-cd ghost-population
-pip install -r requirements.txt
-# put the six challenge CSVs in ./data  (not included in this repo)
-python ghost_population.py --data ./data --out ./outputs     # about 15 seconds, fixed seed
-python make_figures.py ./data ./outputs
-```
-
-### Assumptions and limits
-* Field audits go to **BLIND** sites, because the labelled sites already have known truth.
-* The audit "value" score is a heuristic of ours. On labelled sites its uncertainty component correlates 0.73 with actual model error.
-* Verdict thresholds (change > 5 points, probability ≥ 0.8) were chosen by judgement, not tuned.
-* Accuracy is measured on labelled sites. Accuracy on BLIND sites cannot be measured and is assumed similar.
-* The challenge data appear synthetic; real surveys will be messier.
-* The 90% band reflects model-parameter uncertainty only, so it is blank for out-of-fold labelled cells.
-
----
-
-## Species recognition (Mission 02)
-
-**[CONFIRM WITH TEAM, THEN WRITE ONLY WHAT IS TRUE.]**
-Describe the engine that powers the Analyser page here: which model(s) identify species from audio and photos, and how the Known/Unknown/Noise/Ambiguous decision and the "missing input" behaviour are produced.
-If a separate Colab/Python prototype exists (audio and image embeddings compared to species prototypes, with open-set thresholds and unknown clustering), list it as a **prototype** and say plainly whether the live site uses it.
-
-## Adaption AI
-
-**[CONFIRM, THEN WRITE ONLY WHAT WORKS.]**
-State exactly how Adaption AI is used and what is verified, for example: the dataset pipeline, or the explanation layer, and what happens when the API is unreachable (template fallback).
-Do not describe a feature here that has not been shown working end to end.
+➡️ **Full method, validation and limits: [`ghost-population/README.md`](ghost-population/README.md)**
 
 ---
 
 ## Repository layout
+
 ```
 .
 ├── README.md
-├── EcoVerse
+├── (EcoVerse web app source)
 ├── ghost-population/
-│   ├── ghost_population.py        # full offline analysis
-│   ├── make_figures.py
+│   ├── README.md                  full method and validation
+│   ├── ghost_population.py        complete offline analysis
+│   ├── make_figures.py            slide figures
 │   ├── requirements.txt
-│   └── outputs/                   # CSV, JSON and figures produced by the run
+│   └── outputs/                   CSV, JSON and figures from the run
 └── docs/screenshots/
 ```
 
-## Run the web app
+## Run it
+
+**Web app** (requires Node.js):
 ```bash
 npm install
 npm run dev
 ```
-Do not commit API keys. Keep them in a local `.env.local` file (git-ignored) and describe the variable names here.
+API keys are never committed. Put any keys the app needs in a local `.env.local` file, which is git-ignored.
 
-## Team
-**EverLIne**: Dhanushree V, Ashika N, Pradeepa S, Gopika A
+**Ghost Population analysis** (requires Python 3.9+, no internet, no API key):
+```bash
+cd ghost-population
+pip install -r requirements.txt
+# place the six challenge CSV files in ./data
+python ghost_population.py --data ./data --out ./outputs      # about 15 seconds, fixed seed
+python make_figures.py ./data ./outputs
+```
 
-## Acknowledgements
-OOTY HACKS 2026 organisers for the challenge and datasets.
+## Scope
 
+Quantitative validation in this repository covers the Ghost Population analysis. The species-recognition interface is a working demonstration of the multimodal workflow and is not benchmarked on a labelled field dataset.
+
+---
+
+<div align="center">
+
+**Team EverLine** · OOTY HACKS 2026 · The Summit Expedition
+
+</div>
